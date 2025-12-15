@@ -1,0 +1,401 @@
+/* ============================================
+   RESUMEN DE HIJOS - Diseño Mejorado
+   ============================================ */
+
+/* Grid de hijos */
+.hijos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+  padding: 5px;
+}
+
+/* Tarjeta individual de hijo */
+.hijo-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+
+.hijo-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.hijo-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(102, 126, 234, 0.25);
+  border-color: rgba(102, 126, 234, 0.3);
+}
+
+/* Header del hijo */
+.hijo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.hijo-info h4 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hijo-info h4::before {
+  content: "👨‍🎓";
+  font-size: 24px;
+}
+
+.hijo-info p {
+  font-size: 14px;
+  color: #7f8c8d;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hijo-info p::before {
+  content: "📚";
+  font-size: 16px;
+}
+
+/* Badge de promedio */
+.promedio-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: 800;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.hijo-card:hover .promedio-badge {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.promedio-badge.excelente {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  color: white;
+  box-shadow: 0 5px 20px rgba(67, 233, 123, 0.4);
+}
+
+.promedio-badge.bueno {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: white;
+  box-shadow: 0 5px 20px rgba(79, 172, 254, 0.4);
+}
+
+.promedio-badge.regular {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  color: white;
+  box-shadow: 0 5px 20px rgba(250, 112, 154, 0.4);
+}
+
+.promedio-badge.bajo {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+  color: white;
+  box-shadow: 0 5px 20px rgba(255, 154, 158, 0.4);
+}
+
+/* Estadísticas del hijo */
+.hijo-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.hijo-stat-item {
+  text-align: center;
+  padding: 15px 10px;
+  background: rgba(102, 126, 234, 0.05);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.hijo-stat-item:hover {
+  background: rgba(102, 126, 234, 0.1);
+  transform: translateY(-3px);
+}
+
+.hijo-stat-item .value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #667eea;
+  margin-bottom: 5px;
+}
+
+.hijo-stat-item .label {
+  font-size: 12px;
+  color: #7f8c8d;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================
+   NOTAS RECIENTES - Diseño Mejorado
+   ============================================ */
+
+.notas-recientes-table {
+  overflow-x: auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.notas-recientes-table table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+}
+
+.notas-recientes-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.notas-recientes-table th {
+  padding: 18px 15px;
+  text-align: left;
+  font-weight: 700;
+  color: white;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+}
+
+.notas-recientes-table th:first-child {
+  border-top-left-radius: 15px;
+}
+
+.notas-recientes-table th:last-child {
+  border-top-right-radius: 15px;
+}
+
+.notas-recientes-table tbody tr {
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.notas-recientes-table tbody tr:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(102, 126, 234, 0.05) 0%,
+    transparent 100%
+  );
+  transform: scale(1.01);
+}
+
+.notas-recientes-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.notas-recientes-table td {
+  padding: 18px 15px;
+  color: #2c3e50;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Badge de nota */
+.nota-valor {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.nota-valor:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.nota-valor.alta {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  color: white;
+}
+
+.nota-valor.media {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: white;
+}
+
+.nota-valor.baja {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+  color: white;
+}
+
+/* ============================================
+   ALERTAS - Diseño Mejorado
+   ============================================ */
+
+.alert-box {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 25px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border-left: 5px solid;
+}
+
+.alert-box:hover {
+  transform: translateX(5px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.alert-box.warning {
+  background: linear-gradient(135deg, #fff3cd 0%, #fff8e1 100%);
+  border-left-color: #ffc107;
+  color: #856404;
+}
+
+.alert-box.danger {
+  background: linear-gradient(135deg, #ffe0e0 0%, #ffebee 100%);
+  border-left-color: #dc3545;
+  color: #721c24;
+}
+
+.alert-box.info {
+  background: linear-gradient(135deg, #d1ecf1 0%, #e1f5fe 100%);
+  border-left-color: #17a2b8;
+  color: #0c5460;
+}
+
+.alert-box.success {
+  background: linear-gradient(135deg, #d4edda 0%, #e8f5e9 100%);
+  border-left-color: #28a745;
+  color: #155724;
+}
+
+.alert-box i {
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.alert-box strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.alert-box span {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Estado sin alertas */
+.no-alerts {
+  text-align: center;
+  padding: 60px 20px;
+  color: #7f8c8d;
+}
+
+.no-alerts i {
+  font-size: 72px;
+  color: #27ae60;
+  margin-bottom: 20px;
+  animation: pulse 2s infinite;
+}
+
+.no-alerts h4 {
+  font-size: 24px;
+  color: #27ae60;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.no-alerts p {
+  font-size: 16px;
+  color: #95a5a6;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1200px) {
+  .hijos-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hijos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hijo-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .promedio-badge {
+    align-self: flex-start;
+  }
+
+  .hijo-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .notas-recientes-table {
+    font-size: 12px;
+  }
+
+  .notas-recientes-table th,
+  .notas-recientes-table td {
+    padding: 12px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hijo-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .hijo-stat-item .value {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,364 @@
+.comunicados-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.stats-comunicados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat-comunicado {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  /* Azul */
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.stat-comunicado:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.stat-comunicado.urgentes {
+  background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+}
+
+.stat-comunicado.no-leidos {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.stat-comunicado.leidos-hoy {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.stat-comunicado h4 {
+  font-size: 32px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.stat-comunicado p {
+  margin: 8px 0 0 0;
+  opacity: 0.9;
+  font-size: 14px;
+}
+
+.filtros-container {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filtros-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.filtro-btn {
+  padding: 8px 16px;
+  border: 2px solid #3498db;
+  background: white;
+  color: #3498db;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.filtro-btn:hover,
+.filtro-btn.activo {
+  background: #3498db;
+  color: white;
+}
+
+.filtro-btn.urgente {
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+.filtro-btn.urgente:hover,
+.filtro-btn.urgente.activo {
+  background: #e74c3c;
+  color: white;
+}
+
+.buscador {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.buscador input {
+  padding: 10px 15px;
+  border: 2px solid #ddd;
+  border-radius: 25px;
+  font-size: 14px;
+  min-width: 250px;
+}
+
+.buscador input:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.btn-marcar-todos {
+  background: #27ae60;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-marcar-todos:hover {
+  background: #219a52;
+  transform: translateY(-2px);
+}
+
+.comunicados-lista {
+  display: grid;
+  gap: 15px;
+}
+
+.comunicado-item {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #3498db;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.comunicado-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.comunicado-item.urgente {
+  border-left-color: #e74c3c;
+  background: linear-gradient(135deg, #fff 0%, #ffeaea 100%);
+}
+
+.comunicado-item.alta {
+  border-left-color: #f39c12;
+  background: linear-gradient(135deg, #fff 0%, #fff8e1 100%);
+}
+
+.comunicado-item.normal {
+  border-left-color: #27ae60;
+}
+
+.comunicado-item.no-leido {
+  background: linear-gradient(135deg, #e8f4fd 0%, #fff 100%);
+  border-left-width: 6px;
+}
+
+.comunicado-item.no-leido::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 12px;
+  height: 12px;
+  background: #3498db;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.comunicado-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.comunicado-titulo {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0;
+  flex: 1;
+  margin-right: 15px;
+}
+
+.comunicado-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.prioridad-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.prioridad-urgente {
+  background: #e74c3c;
+  color: white;
+}
+
+.prioridad-alta {
+  background: #f39c12;
+  color: white;
+}
+
+.prioridad-normal {
+  background: #27ae60;
+  color: white;
+}
+
+.comunicado-mensaje {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.comunicado-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+  font-size: 14px;
+  color: #7f8c8d;
+}
+
+.btn-marcar-leido {
+  background: #3498db;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 12px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-marcar-leido:hover {
+  background: #2980b9;
+  transform: translateY(-1px);
+}
+
+.estado-leido {
+  color: #27ae60;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #7f8c8d;
+}
+
+.empty-state i {
+  font-size: 64px;
+  margin-bottom: 20px;
+  opacity: 0.3;
+}
+
+.empty-state h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .filtros-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filtros-group {
+    justify-content: center;
+  }
+
+  .buscador input {
+    min-width: 200px;
+  }
+
+  .comunicado-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .comunicado-meta {
+    align-items: flex-start;
+  }
+
+  .stats-comunicados {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.notification-badge {
+  position: relative;
+}
+
+.notification-badge::after {
+  content: attr(data-count);
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #e74c3c;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}

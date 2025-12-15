@@ -1,0 +1,68 @@
+.session-status {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.session-complete {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.session-incomplete {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.session-empty {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.nota-input {
+    width: 80px;
+    padding: 8px;
+    border: 2px solid #e0e6ed;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.nota-input:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+.nota-existente {
+    background: #e8f5e8;
+    border-color: #27ae60;
+    color: #27ae60;
+    font-weight: bold;
+}
+
+.bulk-actions {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #e9ecef;
+    border-radius: 10px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #27ae60, #2ecc71);
+    transition: width 0.3s ease;
+}
